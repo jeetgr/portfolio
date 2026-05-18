@@ -1,1 +1,53 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Typography */
+  --font-heading: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  /* Brand colors — adjust to your taste */
+  --color-brand: oklch(62% 0.25 250);
+  --color-brand-dark: oklch(52% 0.25 250);
+
+  /* Breakpoints */
+  --breakpoint-3xl: 1920px;
+}
+
+/* Base styles */
+html {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  scroll-behavior: smooth;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--font-mono);
+}
+
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+.section-divider {
+  border-top: 1px solid theme(--color-zinc-200);
+}
+
+.dark .section-divider {
+  border-top: 1px solid theme(--color-zinc-800);
+}

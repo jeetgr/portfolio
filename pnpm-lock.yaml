@@ -53,6 +53,9 @@ importers:
       nitro:
         specifier: npm:nitro-nightly@4.0.0-20251010-091516-7cafddba
         version: nitro-nightly@4.0.0-20251010-091516-7cafddba(@libsql/client@0.17.3)(drizzle-orm@1.0.0-beta.22(@libsql/client@0.17.3)(zod@4.4.3))(lru-cache@11.3.6)(rolldown@1.0.1)(vite@8.0.13(@types/node@25.8.0)(esbuild@0.28.0)(jiti@2.7.0)(tsx@4.22.1))
+      solid-icons:
+        specifier: ^1.2.0
+        version: 1.2.0(solid-js@1.9.13)
       solid-js:
         specifier: ^1.9.13
         version: 1.9.13
@@ -2782,6 +2785,11 @@ packages:
   siginfo@2.0.0:
     resolution: {integrity: sha512-ybx0WO1/8bSBLEWXZvEd7gMW3Sn3JFlW3TvX1nREbDLRNQNaeNN8WK0meBwPdAaOI7TtRRRJn/Es1zhrrCHu7g==}
 
+  solid-icons@1.2.0:
+    resolution: {integrity: sha512-yjQxWQMi9l19P5Af9vjsvalTMDFPDL4XD6etrUdNxNVhFp1bMYF0SFwUa5VYDfJ7u0SF3Qkz/F7BZxqcLUwklw==}
+    peerDependencies:
+      solid-js: '*'
+
   solid-js@1.9.13:
     resolution: {integrity: sha512-6hJeJMOcEX8ktqjpDoJZEmld3ijvcvWBDtiXBm7f4332SiFN66QeAQI1REQshvyUoISsSeJ4PHDauKYbwao9JQ==}
 
@@ -5376,6 +5384,10 @@ snapshots:
   shell-quote@1.8.3: {}
 
   siginfo@2.0.0: {}
+
+  solid-icons@1.2.0(solid-js@1.9.13):
+    dependencies:
+      solid-js: 1.9.13
 
   solid-js@1.9.13:
     dependencies:
