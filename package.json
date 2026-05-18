@@ -7,7 +7,9 @@
     "build": "vite build",
     "start": "node .output/server/index.mjs",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "format": "oxfmt --write .",
+    "lint": "oxlint --type-aware --fix ."
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.0",
@@ -28,6 +30,9 @@
     "@solidjs/testing-library": "^0.8.10",
     "@tanstack/devtools-vite": "latest",
     "jsdom": "^29.1.1",
+    "oxfmt": "^0.50.0",
+    "oxlint": "^1.65.0",
+    "oxlint-tsgolint": "^0.22.1",
     "typescript": "^6.0.3",
     "vite": "^8.0.13",
     "vite-plugin-solid": "^2.11.12",

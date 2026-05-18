@@ -12,10 +12,5 @@
   "routerOnly": false,
   "version": 1,
   "framework": "solid",
-  "chosenAddOns": [
-    "nitro",
-    "better-auth",
-    "form",
-    "tanstack-query"
-  ]
+  "chosenAddOns": ["nitro", "better-auth", "form", "tanstack-query"]
 }
