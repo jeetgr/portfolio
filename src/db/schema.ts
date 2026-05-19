@@ -77,3 +77,16 @@ export const verification = sqliteTable("verification", {
     sql`(unixepoch())`,
   ),
 });
+
+export const profile = sqliteTable("profile", {
+  id: integer().primaryKey().default(1).unique(),
+  fullName: text().notNull(),
+  tagline: text().notNull(),
+  bio: text().notNull(),
+  avatarUrl: text(),
+  email: text().notNull(),
+  githubUrl: text(),
+  linkedinUrl: text(),
+  twitterUrl: text(),
+  resumeUrl: text(),
+});
