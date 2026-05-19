@@ -1,2 +1,5 @@
 allowBuilds:
   esbuild: true
+
+catalog:
+  "typescript": "npm:@typescript/native-preview@7.0.0-dev.20260517.1"

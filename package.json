@@ -44,7 +44,7 @@
     "oxlint": "^1.65.0",
     "oxlint-tsgolint": "^0.22.1",
     "tsx": "^4.22.1",
-    "typescript": "^6.0.3",
+    "typescript": "catalog:",
     "vite": "^8.0.13",
     "vite-plugin-solid": "^2.11.12",
     "vitest": "^4.1.6"
