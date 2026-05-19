@@ -12,5 +12,11 @@ export default defineConfig({
   sortTailwindcss: {
     functions: ["cn", "cva"],
   },
-  ignorePatterns: ["node_modules", ".output", "dist", "**/db/migrations/**"],
+  ignorePatterns: [
+    "node_modules",
+    ".output",
+    "dist",
+    "**/db/migrations/**",
+    "./src/routeTree.gen.ts",
+  ],
 });

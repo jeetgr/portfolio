@@ -1,5 +1,5 @@
-import { publicProcedure } from "..";
+import { profileRouter } from "./profile";
 
 export const orpcRouter = {
-  greet: publicProcedure.handler(() => `Hello World`),
+  profile: profileRouter,
 };

@@ -1,5 +1,8 @@
+import { useQuery } from "@tanstack/solid-query";
 import { AiFillGithub, AiFillLinkedin, AiFillMail } from "solid-icons/ai";
 import { createSignal, Index, onMount } from "solid-js";
+
+import { orpcClient } from "#/orpc/client";
 
 const roles = [
   "Full Stack Developer",
@@ -9,29 +12,32 @@ const roles = [
   "Open Source Enthusiast",
 ];
 
-const socials = [
-  {
-    label: "GitHub",
-    href: "https://github.com/jeetgr",
-    Icon: AiFillGithub,
-  },
-  {
-    label: "LinkedIn",
-    href: "https://linkedin.com/in/jeet-gangwar",
-    Icon: AiFillLinkedin,
-  },
-  {
-    label: "Email",
-    href: "mailto:jeetgangwar625@gmail.com",
-    Icon: AiFillMail,
-  },
-] as const;
-
 export const HeroSection = () => {
+  const query = useQuery(() => orpcClient.profile.get.queryOptions());
+
   const [currentRole, setCurrentRole] = createSignal("");
   const [currentIndex, setCurrentIndex] = createSignal(0);
   const [isDeleting, setIsDeleting] = createSignal(false);
   const [typingSpeed, setTypingSpeed] = createSignal(100);
+
+  const socials = () =>
+    [
+      {
+        label: "GitHub",
+        href: query.data?.githubUrl ?? "",
+        Icon: AiFillGithub,
+      },
+      {
+        label: "LinkedIn",
+        href: query.data?.linkedinUrl || "",
+        Icon: AiFillLinkedin,
+      },
+      {
+        label: "Email",
+        href: `mailto:${query.data?.email}`,
+        Icon: AiFillMail,
+      },
+    ] as const;
 
   const type = () => {
     const fullText = roles[currentIndex()];
@@ -79,14 +85,14 @@ export const HeroSection = () => {
         {/* Badge */}
         <div class="mb-8 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-sm text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
           <span class="size-2 animate-pulse rounded-full bg-green-500" />
-          Available for work
+          {query.data?.tagline}
         </div>
 
         {/* Main heading */}
         <h1 class="text-5xl leading-tight font-bold text-zinc-900 sm:text-6xl lg:text-7xl dark:text-white">
           Hey, I'm
           <br />
-          <span class="text-brand">Jeet Gangwar</span>
+          <span class="text-brand">{query.data?.fullName}</span>
         </h1>
 
         {/* Typing animation */}
@@ -99,9 +105,7 @@ export const HeroSection = () => {
 
         {/* Bio */}
         <p class="mt-6 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
-          Full-stack developer with 2 years of experience building modern web
-          apps. I love clean architecture, real-time systems, and shipping
-          things that matter.
+          {query.data?.bio}
         </p>
 
         {/* CTA buttons */}
@@ -123,7 +127,7 @@ export const HeroSection = () => {
 
         {/* Social links */}
         <div class="mt-10 flex items-center gap-4">
-          <Index each={socials}>
+          <Index each={socials()}>
             {(social) => {
               const Icon = social().Icon;
 

@@ -1,13 +1,18 @@
 import { createRouter as createTanStackRouter } from "@tanstack/solid-router";
 
-import { getContext } from "./integrations/tanstack-query/provider";
+import { queryClient } from "#/lib/tanstack-query";
+import { orpcClient } from "#/orpc/client";
+
 import { routeTree } from "./routeTree.gen";
 
 export function getRouter() {
   const router = createTanStackRouter({
     routeTree,
 
-    context: getContext(),
+    context: {
+      queryClient,
+      orpcClient,
+    },
 
     scrollRestoration: true,
     defaultPreload: "intent",

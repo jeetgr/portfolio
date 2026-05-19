@@ -4,6 +4,9 @@ import { HeroSection } from "#/components/hero-section";
 
 export const Route = createFileRoute("/")({
   component: Home,
+  loader: async ({ context: { queryClient, orpcClient } }) => {
+    await queryClient.ensureQueryData(orpcClient.profile.get.queryOptions());
+  },
 });
 
 function Home() {
