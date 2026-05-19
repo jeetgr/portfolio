@@ -1,3 +1,4 @@
+// oxlint-disable no-console
 import { onError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
 import { createFileRoute } from "@tanstack/solid-router";
