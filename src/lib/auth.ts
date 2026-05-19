@@ -1,7 +1,7 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { admin } from "better-auth/plugins";
-import { tanstackStartCookies } from "better-auth/tanstack-start";
+import { tanstackStartCookies } from "better-auth/tanstack-start/solid";
 
 import { db, schema } from "#/db";
 import { envServer } from "#/env.server";
@@ -19,6 +19,6 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
-  plugins: [tanstackStartCookies(), admin()],
+  plugins: [admin(), tanstackStartCookies()],
   trustedOrigins: [envServer.BETTER_AUTH_URL],
 });
